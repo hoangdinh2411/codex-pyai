@@ -38,7 +38,15 @@ export const MODULES_07_TO_12: Record<string, ModuleData> = {
           },
           {
             type: "p",
-            text: "Verify `practice/data/apartments_raw.csv` and `apartments.csv` are present.",
+            text: "Verify `practice/data/apartments_raw.csv` and `apartments.csv` are present, or download them directly below:",
+          },
+          {
+            type: "downloads",
+            title: "Course datasets (Module 07)",
+            files: [
+              { label: "apartments_raw.csv", href: "/data/apartments_raw.csv", description: "492 raw rows with duplicates, typos, disguised missing values, and outliers" },
+              { label: "apartments.csv", href: "/data/apartments.csv", description: "Reference cleaned dataset (443 rows)" },
+            ],
           },
         ],
       },
@@ -273,6 +281,13 @@ export const MODULES_07_TO_12: Record<string, ModuleData> = {
             code: "python -m pip install matplotlib seaborn\npython -m pip freeze > requirements.txt",
             language: "Terminal",
           },
+          {
+            type: "downloads",
+            title: "Cleaned dataset (Module 08)",
+            files: [
+              { label: "apartments_clean.csv", href: "/data/apartments_clean.csv", description: "443 cleaned apartments ready for plotting" },
+            ],
+          },
         ],
       },
       {
@@ -489,6 +504,13 @@ export const MODULES_07_TO_12: Record<string, ModuleData> = {
             code: "python -m pip install scikit-learn\npython -m pip freeze > requirements.txt",
             language: "Terminal",
           },
+          {
+            type: "downloads",
+            title: "Cleaned dataset (Module 09)",
+            files: [
+              { label: "apartments_clean.csv", href: "/data/apartments_clean.csv", description: "443 cleaned apartments for training and evaluation" },
+            ],
+          },
         ],
       },
       {
@@ -692,6 +714,13 @@ export const MODULES_07_TO_12: Record<string, ModuleData> = {
           {
             type: "p",
             text: "Activate `.venv` (with `pandas`, `scikit-learn`, and `matplotlib`) and verify `practice/data/apartments_clean.csv`.",
+          },
+          {
+            type: "downloads",
+            title: "Cleaned dataset (Module 10)",
+            files: [
+              { label: "apartments_clean.csv", href: "/data/apartments_clean.csv", description: "443 cleaned apartments for ColumnTransformer & model comparison" },
+            ],
           },
         ],
       },

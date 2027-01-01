@@ -151,6 +151,25 @@ export const MODULES_01_TO_06: Record<string, ModuleData> = {
             },
           },
           {
+            type: "downloads",
+            title: "Download environment check script",
+            files: [
+              {
+                label: "check_environment.py",
+                href: "/files/module-01/check_environment.py",
+                description: "Verifies your Python version, active .venv, and Git configuration",
+              },
+            ],
+          },
+          {
+            type: "code",
+            code: "python check_environment.py",
+            language: "Terminal",
+            explain: [
+              "Run this inside your active `.venv` — every check should print `ok`.",
+            ],
+          },
+          {
             type: "callout",
             variant: "warning",
             title: "WARNING",
@@ -1357,7 +1376,18 @@ export const MODULES_01_TO_06: Record<string, ModuleData> = {
           },
           {
             type: "p",
-            text: "Download the 5 course datasets (`apartments.csv`, `apartments.json`, `apartments_excel.csv`, `apartments_raw.csv`, `districts.csv`) into `practice/data/`.",
+            text: "Download the 5 course datasets into `practice/data/` using the direct download buttons below (or via `curl` from `/data/...`):",
+          },
+          {
+            type: "downloads",
+            title: "Course datasets (Module 06)",
+            files: [
+              { label: "apartments.csv", href: "/data/apartments.csv", description: "443 cleaned Gothenburg apartment listings" },
+              { label: "apartments.json", href: "/data/apartments.json", description: "40 apartment records in JSON format" },
+              { label: "apartments_excel.csv", href: "/data/apartments_excel.csv", description: "Swedish Excel format (semicolon separator, comma decimals)" },
+              { label: "apartments_raw.csv", href: "/data/apartments_raw.csv", description: "492 raw rows with intentional quality issues (used in Module 07)" },
+              { label: "districts.csv", href: "/data/districts.csv", description: "6 Gothenburg districts summary table" },
+            ],
           },
         ],
       },

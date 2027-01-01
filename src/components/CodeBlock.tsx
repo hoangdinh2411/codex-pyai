@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { Check, Copy, Info } from "lucide-react";
+import { InlineText } from "./BlockRenderer";
 
 export interface CodeBlockProps {
   code: string;
@@ -111,7 +112,9 @@ export function CodeBlock({
           </div>
           <ul className="m-0 list-disc space-y-1 pl-4">
             {explain.map((item, i) => (
-              <li key={i}>{item}</li>
+              <li key={i}>
+                <InlineText text={item} />
+              </li>
             ))}
           </ul>
         </div>

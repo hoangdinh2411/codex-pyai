@@ -51,7 +51,7 @@ export const RESOURCE_PAGES: Record<string, InfoPageData> = {
         blocks: [
           {
             type: "p",
-            text: "The course uses Python 3.14 (3.12, 3.13, and 3.15 also work). Download it from `python.org/downloads`. Outside a virtual environment, use `python3` on Mac/Linux and `python` on Windows Git Bash. Inside an active virtual environment, `python` works everywhere.",
+            text: "The course uses Python 3.14 (3.12, 3.13, and 3.15 also work). Download it from [python.org/downloads](https://www.python.org/downloads/). Outside a virtual environment, use `python3` on Mac/Linux and `python` on Windows Git Bash. Inside an active virtual environment, `python` works everywhere.",
           },
           {
             type: "os-tabs",
@@ -95,7 +95,7 @@ export const RESOURCE_PAGES: Record<string, InfoPageData> = {
         blocks: [
           {
             type: "p",
-            text: "**1. First choice: VS Code** (`code.visualstudio.com`). Install the official Microsoft Python extension. **2. Alternative: PyCharm** (unified free core since 2025, auto-detects `.venv`).",
+            text: "**1. First choice: VS Code** ([code.visualstudio.com](https://code.visualstudio.com/)). Install the official Microsoft Python extension. **2. Alternative: PyCharm** ([jetbrains.com/pycharm](https://www.jetbrains.com/pycharm/), unified free core since 2025, auto-detects `.venv`).",
           },
         ],
       },
@@ -105,7 +105,7 @@ export const RESOURCE_PAGES: Record<string, InfoPageData> = {
         blocks: [
           {
             type: "p",
-            text: "Install Git from `git-scm.com/downloads`. On Windows, Git for Windows includes Git Bash and Git Credential Manager.",
+            text: "Install Git from [git-scm.com/downloads](https://git-scm.com/downloads). On Windows, Git for Windows includes Git Bash and Git Credential Manager.",
           },
           { type: "code", code: "git --version", language: "Terminal" },
         ],
@@ -116,7 +116,7 @@ export const RESOURCE_PAGES: Record<string, InfoPageData> = {
         blocks: [
           {
             type: "p",
-            text: "Git Credential Manager opens your browser on your first `git push` so you sign in to GitHub securely without passwords in the terminal. Bundled on Windows; on Mac/Linux install from `github.com/git-ecosystem/git-credential-manager`.",
+            text: "Git Credential Manager opens your browser on your first `git push` so you sign in to GitHub securely without passwords in the terminal. Bundled on Windows; on Mac/Linux install from [Git Credential Manager install docs](https://github.com/git-ecosystem/git-credential-manager/blob/main/docs/install.md).",
           },
         ],
       },
@@ -325,18 +325,18 @@ export const RESOURCE_PAGES: Record<string, InfoPageData> = {
             type: "table",
             headers: ["Module", "Useful references"],
             rows: [
-              ["01 Hello, World", "Teachable Machine (`teachablemachine.withgoogle.com`), Python Tutor (`pythontutor.com`), The Python Tutorial (`docs.python.org/3/tutorial/`)"],
-              ["02 Python Essentials", "Python Tutor, Python Tutorial chapters 3–5"],
-              ["03 OOP: Fundamentals", "Python Tutor, Python Tutorial: Classes"],
-              ["04 OOP: Advanced", "pytest: Get Started (`docs.pytest.org`)"],
-              ["05 Works on My Machine", "Learn Git Branching (`learngitbranching.js.org`), Virtual Environments and Packages (`docs.python.org/3/tutorial/venv.html`)"],
-              ["06 Data: Exploration", "pandas Getting started tutorials (`pandas.pydata.org`)"],
-              ["07 Data: Quality", "pandas Working with missing data (`pandas.pydata.org`)"],
-              ["08 Data: Visualization", "From Data to Viz (`data-to-viz.com`), Python Graph Gallery (`python-graph-gallery.com`), Matplotlib cheatsheets, Fundamentals of Data Visualization"],
-              ["09 ML: Theory", "MLU-Explain (`mlu-explain.github.io`), scikit-learn Getting started"],
-              ["10 ML: Practice", "MLU-Explain, scikit-learn Column Transformer with Mixed Types"],
-              ["11 ML: Deployment", "Streamlit: Create an app, Streamlit Cheat sheet, scikit-learn Model persistence, `argparse` tutorial"],
-              ["12 The Final Commit", "Google PAIR Measuring Fairness, EU AI Act, Model Cards for Model Reporting"],
+              ["01 Hello, World", "[Teachable Machine](https://teachablemachine.withgoogle.com/), [Python Tutor](https://pythontutor.com/), [The Python Tutorial](https://docs.python.org/3/tutorial/)"],
+              ["02 Python Essentials", "[Python Tutor](https://pythontutor.com/), [Python Tutorial ch 3–5](https://docs.python.org/3/tutorial/introduction.html)"],
+              ["03 OOP: Fundamentals", "[Python Tutor](https://pythontutor.com/), [Python Tutorial: Classes](https://docs.python.org/3/tutorial/classes.html)"],
+              ["04 OOP: Advanced", "[pytest: Get Started](https://docs.pytest.org/en/stable/getting-started.html)"],
+              ["05 Works on My Machine", "[Learn Git Branching](https://learngitbranching.js.org/), [Virtual Environments and Packages](https://docs.python.org/3/tutorial/venv.html)"],
+              ["06 Data: Exploration", "[pandas Getting started tutorials](https://pandas.pydata.org/docs/getting_started/intro_tutorials/index.html)"],
+              ["07 Data: Quality", "[pandas Working with missing data](https://pandas.pydata.org/docs/user_guide/missing_data.html)"],
+              ["08 Data: Visualization", "[From Data to Viz](https://www.data-to-viz.com/), [Python Graph Gallery](https://python-graph-gallery.com/), [Matplotlib cheatsheets](https://matplotlib.org/cheatsheets/), [Fundamentals of Data Visualization](https://clauswilke.com/dataviz/)"],
+              ["09 ML: Theory", "[MLU-Explain](https://mlu-explain.github.io/), [scikit-learn Getting started](https://scikit-learn.org/stable/getting_started.html)"],
+              ["10 ML: Practice", "[MLU-Explain](https://mlu-explain.github.io/), [Column Transformer with Mixed Types](https://scikit-learn.org/stable/auto_examples/compose/plot_column_transformer_mixed_types.html)"],
+              ["11 ML: Deployment", "[Streamlit: Create an app](https://docs.streamlit.io/get-started/tutorials/create-an-app), [Streamlit Cheat sheet](https://docs.streamlit.io/develop/quick-reference/cheat-sheet), [Model persistence](https://scikit-learn.org/stable/model_persistence.html), [argparse tutorial](https://docs.python.org/3/howto/argparse.html)"],
+              ["12 The Final Commit", "[Google PAIR Measuring Fairness](https://pair.withgoogle.com/explorables/measuring-fairness/), [EU AI Act](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai), [Model Cards for Model Reporting](https://arxiv.org/abs/1810.03993)"],
             ],
           },
         ],
@@ -365,8 +365,8 @@ export const RESOURCE_PAGES: Record<string, InfoPageData> = {
           {
             type: "ul",
             items: [
-              "**Python for AI** — Course playlist covering setup, Git, Python basics, OOP, virtual environments, pandas, Matplotlib/Seaborn, and ML.",
-              "**PyOps: Python Meets DevOps** — 8-video side series (chat app + MongoDB + Docker + cloud; not part of the graded course).",
+              "[**Python for AI** (YouTube Playlist)](https://www.youtube.com/playlist?list=PLQ10yv3WDdnYsEqGoAq6Komz_BWNBOY6q) — Course playlist covering setup, Git, Python basics, OOP, virtual environments, pandas, Matplotlib/Seaborn, and ML.",
+              "[**PyOps: Python Meets DevOps** (YouTube Playlist)](https://www.youtube.com/playlist?list=PLQ10yv3WDdnaiX3OH4Yhnt7Swy5R1q7ze) — 8-video side series (chat app + MongoDB + Docker + cloud; not part of the graded course).",
             ],
           },
         ],
@@ -531,12 +531,18 @@ export const ABOUT_PAGES: Record<string, InfoPageData> = {
             headers: ["Week", "Module", "Milestones"],
             rows: [
               ["Wk 43", "01 Hello, World", "Pre-start week"],
-              ["Wk 44", "02 Python Essentials", "Live pass 01 (Mon 26 Oct) • **The Project Opens**"],
-              ["Wk 45–51", "03 OOP: Fundamentals → 09 ML: Theory", "Weekly live pass + Friday supervision"],
-              ["Wk 52", "10 ML: Practice", "**The Exam Opens** (Mon 21 Dec 05:00 – Sun 27 Dec 23:59)"],
-              ["Wk 53", "11 ML: Deployment", "Supervision moved to Wed 30 Dec"],
-              ["Wk 1", "12 The Final Commit", "**The Retake (omprov)** (Mon 4 Jan 05:00 – Wed 6 Jan 2027 23:59)"],
-              ["Wk 2", "Wrap-up", "**Submit Your Project** (Fri 15 Jan 2027, 23:59 on ItsLearning)"],
+              ["Wk 44", "02 Python Essentials", "Live pass 01 (Mon 26 Oct) • Supervision (Fri 30 Oct) • **The Project Opens**"],
+              ["Wk 45", "03 OOP: Fundamentals", "Live pass 02 (Mon 2 Nov) • Supervision (Fri 6 Nov)"],
+              ["Wk 46", "04 OOP: Advanced", "Live pass 03 (Mon 9 Nov) • Supervision (Fri 13 Nov)"],
+              ["Wk 47", "05 Works on My Machine", "Live pass 04 (Mon 16 Nov) • Supervision (Fri 20 Nov)"],
+              ["Wk 48", "06 Data: Exploration", "Live pass 05 (Mon 23 Nov) • Supervision (Fri 27 Nov)"],
+              ["Wk 49", "07 Data: Quality", "Live pass 06 (Mon 30 Nov) • Supervision (Fri 4 Dec)"],
+              ["Wk 50", "08 Data: Visualization", "Live pass 07 (Mon 7 Dec) • Supervision (Fri 11 Dec)"],
+              ["Wk 51", "09 ML: Theory", "Live pass 08 (Mon 14 Dec) • Supervision (Fri 18 Dec)"],
+              ["Wk 52", "10 ML: Practice", "Live pass 09 (Mon 21 Dec) • Supervision (Wed 23 Dec) • **The Exam Opens** (Mon 21 Dec 05:00 – Sun 27 Dec 23:59)"],
+              ["Wk 53", "11 ML: Deployment", "Live pass 10 (Mon 28 Dec) • Supervision (Wed 30 Dec)"],
+              ["Wk 1", "12 The Final Commit", "Live pass 11 (Mon 4 Jan) • Supervision (Fri 8 Jan) • **The Retake (omprov)** (Mon 4 Jan 05:00 – Wed 6 Jan 2027 23:59)"],
+              ["Wk 2", "Wrap-up", "Live pass 12 (Mon 11 Jan) • Supervision (Fri 15 Jan) • **Submit Your Project** (Fri 15 Jan 2027, 23:59 on ItsLearning)"],
               ["Wk 4", "—", "**Resubmission (komplettering)** (Fri 29 Jan 2027, 23:59)"],
             ],
           },

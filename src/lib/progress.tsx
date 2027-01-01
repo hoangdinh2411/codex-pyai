@@ -95,7 +95,7 @@ export function CourseProvider({ children }: { children: React.ReactNode }) {
     }
   }, [state, hydrated]);
 
-  // Alt+Z keyboard shortcut for sidebar
+  // Alt+Z keyboard shortcut for sidebar & auto-collapse on narrow resize
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.altKey && (e.key === "z" || e.key === "Z")) {
@@ -103,8 +103,17 @@ export function CourseProvider({ children }: { children: React.ReactNode }) {
         setSidebarOpen((prev) => !prev);
       }
     };
+    const onResize = () => {
+      if (window.innerWidth <= 760) {
+        setSidebarOpen(false);
+      }
+    };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    window.addEventListener("resize", onResize);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("resize", onResize);
+    };
   }, []);
 
   const toggleTheme = useCallback(() => {

@@ -1,25 +1,58 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { ContentBlock } from "@/data/types";
 import { Callout } from "./Callout";
 import { CodeBlock } from "./CodeBlock";
 import { Checklist } from "./Checklist";
 import { OsTabs } from "./OsTabs";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Download, FileText } from "lucide-react";
 
-/** Renders inline backtick code spans and bold **text** cleanly */
+/** Renders inline `code`, [links](url), **bold**, and *italic* cleanly */
 export function InlineText({ text }: { text: string }) {
-  // Split by `code` or **bold**
-  const parts = text.split(/(`[^`]+`|\*\*[^*]+\*\*)/g);
+  const tokenRegex = /(`[^`]+`|\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*|\*[^*]+\*)/g;
+  const parts = text.split(tokenRegex);
+
   return (
     <>
       {parts.map((part, idx) => {
+        if (!part) return null;
         if (part.startsWith("`") && part.endsWith("`") && part.length >= 2) {
           return <code key={idx}>{part.slice(1, -1)}</code>;
         }
+        if (part.startsWith("[") && part.endsWith(")")) {
+          const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+          if (match) {
+            const [, label, href] = match;
+            const isExternal = /^https?:\/\//.test(href);
+            const isDownload = href.startsWith("/files/") || href.startsWith("/data/");
+            if (isExternal) {
+              return (
+                <a key={idx} href={href} target="_blank" rel="noopener noreferrer">
+                  {label}
+                </a>
+              );
+            }
+            if (isDownload) {
+              return (
+                <a key={idx} href={href} download>
+                  {label}
+                </a>
+              );
+            }
+            return (
+              <Link key={idx} href={href}>
+                {label}
+              </Link>
+            );
+          }
+        }
         if (part.startsWith("**") && part.endsWith("**") && part.length >= 4) {
           return <strong key={idx}>{part.slice(2, -2)}</strong>;
+        }
+        if (part.startsWith("*") && part.endsWith("*") && part.length >= 2) {
+          return <em key={idx}>{part.slice(1, -1)}</em>;
         }
         return <React.Fragment key={idx}>{part}</React.Fragment>;
       })}
@@ -188,6 +221,69 @@ export function BlockRenderer({
                   <BlockRenderer blocks={block.blocks} accent={accent} />
                 </div>
               </details>
+            );
+          case "downloads":
+            return (
+              <div
+                key={idx}
+                className="my-5 rounded-[10px] p-4"
+                style={{
+                  border: "1px solid var(--border)",
+                  background: "var(--bg-elevated)",
+                }}
+              >
+                <div
+                  className="mb-2.5 text-[0.76rem] font-bold uppercase tracking-wider"
+                  style={{ color: "var(--text-muted)" }}
+                >
+                  {block.title ?? "Download files directly"}
+                </div>
+                <div className="space-y-2">
+                  {block.files.map((file, fIdx) => (
+                    <div
+                      key={fIdx}
+                      className="flex flex-wrap items-center justify-between gap-2 rounded-lg px-3 py-2"
+                      style={{
+                        background: "var(--bg)",
+                        border: "1px solid var(--border)",
+                      }}
+                    >
+                      <div className="flex min-w-0 items-center gap-2.5">
+                        <FileText
+                          className="h-4 w-4 shrink-0"
+                          style={{ color: "var(--brand)" }}
+                        />
+                        <div className="min-w-0">
+                          <div className="font-mono text-[0.86rem] font-semibold">
+                            {file.label}
+                          </div>
+                          {file.description && (
+                            <div
+                              className="text-[0.8rem]"
+                              style={{ color: "var(--text-muted)" }}
+                            >
+                              {file.description}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                      <a
+                        href={file.href}
+                        download
+                        className="inline-flex shrink-0 items-center gap-1.5 rounded-md px-3 py-1 text-[0.8rem] font-semibold no-underline transition-colors hover:opacity-90"
+                        style={{
+                          background: "var(--brand-soft)",
+                          color: "var(--brand)",
+                          border: "1px solid var(--border)",
+                        }}
+                      >
+                        <Download className="h-3.5 w-3.5" />
+                        <span>Download</span>
+                      </a>
+                    </div>
+                  ))}
+                </div>
+              </div>
             );
           default:
             return null;

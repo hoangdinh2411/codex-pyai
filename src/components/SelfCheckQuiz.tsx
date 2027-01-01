@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { QuizQuestion } from "@/data/types";
 import { useCourse } from "@/lib/progress";
 import { ArrowLeft, ArrowRight, CheckCircle2, XCircle } from "lucide-react";
+import { InlineText } from "./BlockRenderer";
 
 export function SelfCheckQuiz({
   moduleId,
@@ -50,7 +51,7 @@ export function SelfCheckQuiz({
       </div>
 
       <p className="mb-4 text-[1.02rem] font-semibold leading-snug">
-        {q.question}
+        <InlineText text={q.question} />
       </p>
 
       <div className="space-y-2">
@@ -127,7 +128,9 @@ export function SelfCheckQuiz({
                   Right: {q.correct}.{" "}
                   {q.options.find((o) => o.key === q.correct)?.text}
                 </div>
-                <p className="mt-1 mb-0 opacity-90">{q.explanation}</p>
+                <p className="mt-1 mb-0 opacity-90">
+                  <InlineText text={q.explanation} />
+                </p>
               </>
             ) : (
               <div className="font-semibold">

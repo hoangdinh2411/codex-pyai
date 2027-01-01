@@ -38,6 +38,11 @@ export type ContentBlock =
       type: "details";
       summary: string;
       blocks: ContentBlock[];
+    }
+  | {
+      type: "downloads";
+      title?: string;
+      files: { label: string; href: string; description?: string }[];
     };
 
 export interface QuizQuestion {
